@@ -31,3 +31,11 @@ Each generator run replaces the whole source data set, so a MERGE would leave ro
 ## Control and log tables sit in bronze
 
 They live in the bronze schema of each catalog. A shared metadata workspace is not available on Free Edition.
+
+## Dimensions keep their keys
+
+Member, provider and status dimensions are upserted and never truncated. The date dimension is rebuilt because its keys come from the date.
+
+## Member history is not tracked
+
+The member dimension is type 1. The generator does not produce changes over time, so there is no history to keep.
