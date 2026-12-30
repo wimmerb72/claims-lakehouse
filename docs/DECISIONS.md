@@ -23,3 +23,11 @@ Procedure codes are placeholders such as `PROC001`. CPT codes are licensed by th
 ## Defects in the source data
 
 The generator adds duplicate claims and claims with no member, so silver deduplication and quarantine have something to catch. The seed makes every run repeatable.
+
+## Silver is overwritten, not merged
+
+Each generator run replaces the whole source data set, so a MERGE would leave rows from earlier runs behind.
+
+## Control and log tables sit in bronze
+
+They live in the bronze schema of each catalog. A shared metadata workspace is not available on Free Edition.
