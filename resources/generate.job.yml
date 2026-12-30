@@ -1,0 +1,16 @@
+resources:
+  jobs:
+    generate:
+      name: claims_generate
+      performance_target: STANDARD
+      tags:
+        project: claims-lakehouse
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: seed
+          default: "42"
+      tasks:
+        - task_key: generate_claims
+          notebook_task:
+            notebook_path: ../src/generate/generate_claims.py

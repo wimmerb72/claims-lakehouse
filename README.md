@@ -6,7 +6,7 @@ All data is generated. The claims model is generic and is not based on any vendo
 
 ## Status
 
-Scaffold only. The first goal is one slice from generated data through bronze and silver to one gold fact table.
+The synthetic data generator is built. The first goal is one slice from generated data through bronze and silver to one gold fact table.
 
 ## Layers
 
@@ -36,4 +36,11 @@ Requires the Databricks CLI, version 1.0 or later, signed in to a workspace.
 databricks bundle validate -t dev --profile <profile>
 databricks bundle deploy -t dev --profile <profile>
 databricks bundle run setup -t dev --profile <profile>
+databricks bundle run generate -t dev --profile <profile>
+```
+
+## Tests
+
+```
+python -m unittest discover tests
 ```
