@@ -6,7 +6,11 @@ All data is generated. The claims model is generic and is not based on any vendo
 
 ## Status
 
-Generator, bronze and silver are built. The first goal is one slice from generated data through bronze and silver to one gold fact table.
+The first slice runs from generated data to a claim line fact.
+
+## Gold model
+
+`fact_claim_line` holds one row per claim line, with billed and paid amounts. It joins to `dim_date` (service and submitted dates), `dim_member`, `dim_provider` and `dim_claim_status`.
 
 ## Layers
 
