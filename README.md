@@ -4,13 +4,38 @@ Medallion lakehouse on synthetic healthcare claims data, built on Databricks and
 
 All data is generated. The claims model is generic and is not based on any vendor or client schema.
 
-## Status
+## What it does
 
-The first slice runs from generated data to a claim line fact.
+```mermaid
+flowchart LR
+  G[Generator] --> V[CSV files in a volume]
+  V --> B[Bronze]
+  B --> S[Silver]
+  S --> D[Gold star schema]
+  C[Control table] -.-> B
+  S -.-> Q[Quarantine]
+```
+
+## Where to look
+
+| To see | Read |
+|---|---|
+| How I set team standards | [docs/STANDARDS.md](docs/STANDARDS.md) |
+| How I review and mentor | [docs/CODE_REVIEW.md](docs/CODE_REVIEW.md) |
+| Why it is built this way | [docs/DECISIONS.md](docs/DECISIONS.md) |
+| Stable dimension keys | [src/gold/load_gold.py](src/gold/load_gold.py) |
+| Reconciliation checks | [src/gold/check_gold.py](src/gold/check_gold.py) |
 
 ## Gold model
 
 `fact_claim_line` holds one row per claim line, with billed and paid amounts. It joins to `dim_date` (service and submitted dates), `dim_member`, `dim_provider` and `dim_claim_status`.
+
+## Not built yet
+
+- The prod target has not been deployed.
+- Loads are full copies, not incremental.
+- No member history (SCD Type 2).
+- No automated tests of the Spark loads outside the job's own checks.
 
 ## Layers
 
@@ -29,8 +54,8 @@ The first slice runs from generated data to a claim line fact.
 | `src/generate/` | Synthetic data generator |
 | `src/bronze/`, `src/silver/`, `src/gold/` | Loads for each layer |
 | `control/` | Control tables as code |
-| `tests/` | Data and unit tests |
-| `docs/` | Design decisions |
+| `tests/` | Generator unit tests |
+| `docs/` | Standards, review guide and decisions |
 
 ## Deploy
 
