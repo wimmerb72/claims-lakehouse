@@ -1,0 +1,22 @@
+bundle:
+  name: claims_lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalog that holds bronze, silver and gold
+
+targets:
+  dev:
+    default: true
+    mode: development
+    variables:
+      catalog: claims_dev
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod
+    variables:
+      catalog: claims_prod
