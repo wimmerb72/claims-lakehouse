@@ -1,0 +1,37 @@
+resources:
+  jobs:
+    load:
+      name: claims_load
+      performance_target: STANDARD
+      max_concurrent_runs: 1
+      tags:
+        project: claims-lakehouse
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: environment
+          default: ${bundle.target}
+      tasks:
+        - task_key: bronze_control
+          notebook_task:
+            notebook_path: ../control/bronze_control.py
+        - task_key: load_bronze
+          depends_on:
+            - task_key: bronze_control
+          max_retries: 1
+          min_retry_interval_millis: 300000
+          notebook_task:
+            notebook_path: ../src/bronze/load_bronze.py
+        - task_key: load_silver
+          depends_on:
+            - task_key: load_bronze
+          notebook_task:
+            notebook_path: ../src/silver/load_silver.py
+        - task_key: check_silver
+          depends_on:
+            - task_key: load_silver
+          notebook_task:
+            notebook_path: ../src/silver/check_silver.py
