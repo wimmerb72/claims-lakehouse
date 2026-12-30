@@ -1,0 +1,14 @@
+resources:
+  jobs:
+    setup:
+      name: claims_setup
+      performance_target: STANDARD
+      tags:
+        project: claims-lakehouse
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+      tasks:
+        - task_key: create_schemas
+          notebook_task:
+            notebook_path: ../src/setup/create_schemas.py
