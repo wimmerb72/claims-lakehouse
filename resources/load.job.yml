@@ -35,13 +35,46 @@ resources:
             - task_key: load_silver
           notebook_task:
             notebook_path: ../src/silver/check_silver.py
-        - task_key: load_gold
+        - task_key: dim_member
           depends_on:
             - task_key: check_silver
-          notebook_task:
-            notebook_path: ../src/gold/load_gold.py
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/gold/sql/dim_member.sql
+        - task_key: dim_provider
+          depends_on:
+            - task_key: check_silver
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/gold/sql/dim_provider.sql
+        - task_key: dim_claim_status
+          depends_on:
+            - task_key: check_silver
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/gold/sql/dim_claim_status.sql
+        - task_key: dim_date
+          depends_on:
+            - task_key: check_silver
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/gold/sql/dim_date.sql
+        - task_key: fact_claim_line
+          depends_on:
+            - task_key: dim_member
+            - task_key: dim_provider
+            - task_key: dim_claim_status
+            - task_key: dim_date
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/gold/sql/fact_claim_line.sql
         - task_key: check_gold
           depends_on:
-            - task_key: load_gold
+            - task_key: fact_claim_line
           notebook_task:
             notebook_path: ../src/gold/check_gold.py

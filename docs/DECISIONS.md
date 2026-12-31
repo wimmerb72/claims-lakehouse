@@ -39,3 +39,7 @@ Member, provider and status dimensions are upserted and never truncated. The dat
 ## Member history is not tracked
 
 The member dimension is type 1. The generator does not produce changes over time, so there is no history to keep.
+
+## Gold is SQL
+
+Bronze and silver are PySpark. Gold is SQL run on a warehouse, so analysts and reviewers can read the model without PySpark.

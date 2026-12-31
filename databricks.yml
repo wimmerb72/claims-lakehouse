@@ -7,6 +7,10 @@ include:
 variables:
   catalog:
     description: Catalog that holds bronze, silver and gold
+  warehouse_id:
+    description: SQL warehouse that runs the gold scripts
+    lookup:
+      warehouse: Serverless Starter Warehouse
 
 targets:
   dev:

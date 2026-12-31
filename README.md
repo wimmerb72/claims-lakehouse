@@ -23,7 +23,8 @@ flowchart LR
 | How I set team standards | [docs/STANDARDS.md](docs/STANDARDS.md) |
 | How I review and mentor | [docs/CODE_REVIEW.md](docs/CODE_REVIEW.md) |
 | Why it is built this way | [docs/DECISIONS.md](docs/DECISIONS.md) |
-| Stable dimension keys | [src/gold/load_gold.py](src/gold/load_gold.py) |
+| Gold model in SQL | [src/gold/sql/](src/gold/sql/) |
+| Revenue cycle queries | [queries/](queries/) |
 | Reconciliation checks | [src/gold/check_gold.py](src/gold/check_gold.py) |
 
 ## Gold model
@@ -54,6 +55,7 @@ flowchart LR
 | `src/generate/` | Synthetic data generator |
 | `src/bronze/`, `src/silver/`, `src/gold/` | Loads for each layer |
 | `control/` | Control tables as code |
+| `queries/` | Revenue cycle queries on gold |
 | `tests/` | Generator unit tests |
 | `docs/` | Standards, review guide and decisions |
 
