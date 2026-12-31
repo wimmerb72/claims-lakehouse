@@ -78,3 +78,5 @@ databricks bundle run load -t dev --profile <profile>
 ```
 python -m unittest discover tests
 ```
+
+CI (continuous integration: automated checks on each code change) uses GitHub Actions. It runs these tests on every pull request and on every push to `main`. It does not deploy to Databricks or run any jobs.
