@@ -63,6 +63,8 @@ flowchart LR
 
 Requires the Databricks CLI, version 1.0 or later, signed in to a workspace.
 
+The gold scripts run on a SQL warehouse named `Serverless Starter Warehouse`. To use another, change the lookup in `databricks.yml`.
+
 ```
 databricks bundle validate -t dev --profile <profile>
 databricks bundle deploy -t dev --profile <profile>
